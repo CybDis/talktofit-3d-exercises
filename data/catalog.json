@@ -26875,6 +26875,52 @@
   "set": "r_cardio"
  },
  {
+  "id": "upright-stationary-bike",
+  "name": "Upright Stationary Bike",
+  "muscles": [
+   {
+    "name": "Quads",
+    "share": 1.0
+   },
+   {
+    "name": "Glutes",
+    "share": 0.8
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.7
+   },
+   {
+    "name": "Calves",
+    "share": 0.7
+   },
+   {
+    "name": "Hip Flexors",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "slouch",
+    "label": "Upper back slouches",
+    "region": "back"
+   },
+   {
+    "id": "knees",
+    "label": "Knees point outwards",
+    "region": "knees"
+   },
+   {
+    "id": "shrug",
+    "label": "Shoulders creep up to the ears",
+    "region": "shoulders"
+   }
+  ],
+  "frames": 28,
+  "fps": 30,
+  "set": "r_cardio"
+ },
+ {
   "id": "cycling-warmup",
   "name": "Cycling Warmup",
   "muscles": [
