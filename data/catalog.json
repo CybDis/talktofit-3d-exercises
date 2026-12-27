@@ -13893,6 +13893,40 @@
   "set": "j_arms"
  },
  {
+  "id": "ez-bar-curl",
+  "name": "EZ Bar Curl",
+  "muscles": [
+   {
+    "name": "Biceps",
+    "share": 1.0
+   },
+   {
+    "name": "Forearms",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "swing",
+    "label": "Body swings to help",
+    "region": "back"
+   },
+   {
+    "id": "drift",
+    "label": "Elbows drift forward",
+    "region": "elbows"
+   },
+   {
+    "id": "wrists",
+    "label": "Wrists bend back",
+    "region": "wrists"
+   }
+  ],
+  "frames": 96,
+  "fps": 30,
+  "set": "j_arms"
+ },
+ {
   "id": "barbell-drag-curl",
   "name": "Barbell Drag Curl",
   "muscles": [

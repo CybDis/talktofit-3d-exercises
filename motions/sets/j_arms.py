@@ -10,6 +10,7 @@ def c(u0=(.10, -1, .02), u1=(.10, -1, .14), e0=(.05, 0, -1), e1=(-.08, 0, -1), e
 def curl(name, m=BI, keys=None, base=SW, prop='bar-light', held=None, sec=3.2, times=REP, **kw): ex(name, m, keys or c(), sec, times, base, prop=prop, held=held, **{'rig': 'grip', **kw})
 U = (.03, -1, .02), (.03, -1, .13)
 curl('Barbell Curl', keys=c(*U, (0, 0, -1), (0, 0, -1), tw=(2, 2))); curl('Close-Grip Barbell Curl', keys=c(*U, (.24, 0, -1), (.24, 0, -1), tw=(2, 2))); curl('Wide-Grip Barbell Curl', keys=c(*U, (-.32, 0, -1), (-.32, 0, -1), tw=(2, 2))); curl('Reverse Grip Barbell Curl', 'fa bi.7', c(*U, (0, 0, -1), (0, 0, -1), tw=(176, 176), eb=(9, 122)))
+curl('EZ Bar Curl', keys=c((.05, -1, .02), (.03, -1, .13), (0, 0, -1), (0, 0, -1), tw=(14, 14)), prop='ez')
 curl('Barbell Drag Curl', keys=c((.06, -1, .0), (.10, -1, -.80), (0, 0, -1), (0, .2, -1), (14, 118), (2, 2)))
 two_ = dict(held='LR', prop='dumbbell'); HAM = dict(keys=c(tw=(88, 88)))
 curl('Dumbbell Hammer Curl', HM, **HAM, **two_); curl('Seated Dumbbell Curl', base=SEATB, root='fix', gear=bench_seat, keys=c((.16, -1, .0), (.12, -1, .12), tw=(70, 4)), **two_)

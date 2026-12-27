@@ -297,6 +297,7 @@ Dumbbell Walking Lunges
 Dumbbell Windmill
 Dumbbell Wrist Curl
 Dumbbell Wrist Extension
+EZ Bar Curl
 EZ Bar Preacher Curl
 EZ Bar Reverse Preacher Curl
 EZ Bar Skullcrusher
