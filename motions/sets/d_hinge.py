@@ -79,14 +79,18 @@ rdl('Lever Romanian Deadlift Plate Loaded', HM, prop=None, rig='grip', gear=leve
 # --- bridges
 def on_hips(g, w=.40): g.rod(lambda i: g.bars[i] - V(w / 2, 0, 0), lambda i: g.bars[i] + V(w / 2, 0, 0), .045, PAD)
 FLOORB = {**BRIDGE}; HB = dict(bar=(0, 0), gw=.17, th=(-1, 0, 0), el=(1, -.4, -.3))
-def bridge(name, m, base={}, t=27, lo=0, sec=3.2, mat=True, gear=None, keys=None, **kw): ex(name, m, keys or [up_(lo), up_(t)], sec, REP, {**FLOORB, **base}, gear=lambda g: (g.mat(-1.45, .15) if mat else 0, gear(g) if gear else 0), **{**ONBACK, **kw})
+def down_(t, **m): return up_(t, u=(.30, -.123 + .0012 * t, 1), **m)       # with the palms flat on the floor
+PALMS = dict(el=(1, 0, -.1), eb=8, tw=80)
+def bridge(name, m, base={}, t=27, lo=-4.8, sec=3.2, mat=True, gear=None, keys=None, **kw):
+    if 'arm' not in kw: base, kw = {**PALMS, **base}, {'rig': 'palm-flat', **kw}
+    ex(name, m, keys or [down_(lo), down_(t)], sec, REP, {**FLOORB, **base}, gear=lambda g: (g.mat(-1.45, .15) if mat else 0, gear(g) if gear else 0), **{**ONBACK, **kw})
 GM = 'g h.7 q.3 co.3'
 bridge('Glute Bridge', GM); bridge('Barbell Glute Bridge', GM, HB, prop='bar-heavy', arm='bar', barf='hips', gear=on_hips)
 def knee_band(g): g.loop('thigh', .84, .05)
 bridge('Band Glute Bridge', GM + ' ab.6', dict(kn=(.2, 1, 0), fw=.075), gear=knee_band)
 bridge('Frog Pump', 'g ab.4 ad.4', dict(fw=.022, fo=62, kn=(1, .62, .0), pin=(0, .042, -.86)), t=22, sec=2.6)
 SLB = dict(legL='fk', lf='w')
-bridge('Single Leg Glute Bridge', 'g h.8 co.4 ab.3', dict(fwR=.03), keys=[up_(0, hf=140, kb=8), up_(27, hf=118, kb=6)], **SLB)
+bridge('Single Leg Glute Bridge', 'g h.8 co.4 ab.3', dict(fwR=.03), keys=[down_(-4.8, hf=140, kb=8), down_(27, hf=118, kb=6)], **SLB)
 def bench_across(g, w=1.1):
     y = g.at('waist')[1] * 0 + BENCH * g.S; z = PZ * g.S - .18; g.slab([0, y, z], UP_, (w, .34, .10)); 
     for s in (-1, 1): g.beam([s * w * .36, 0, z], [s * w * .36, y - .09, z], .05); g.box([s * w * .36, .02, z], [.05, .04, .44])
